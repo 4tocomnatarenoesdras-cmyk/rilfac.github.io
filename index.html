@@ -1,0 +1,86 @@
+
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dibuja App — Final</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">Dibuja App — Final</div>
+    <div class="actions">
+      <button id="exportPNG">Exportar PNG</button>
+      <button id="saveProject">Guardar .json</button>
+      <input id="loadProject" type="file" accept=".json" hidden>
+      <button id="loadProjectBtn">Cargar .json</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar left">
+      <h3>Herramientas</h3>
+      <div class="tools">
+        <button data-tool="brush" class="active">Pincel</button>
+        <button data-tool="eraser">Borrador</button>
+        <button data-tool="text">Texto</button>
+        <button data-tool="sticker">Sticker</button>
+      </div>
+
+      <h4>Estilo</h4>
+      <label>Color <input id="color" type="color" value="#000000"></label>
+      <label>Tamaño <input id="size" type="range" min="1" max="80" value="6"></label>
+
+
+
+        <header>
+<h1>🖼️ Tablero de Stickers</h1>
+<div class="actions">
+<label class="btn" for="fileInput">➕ Añadir stickers</label>
+<input id="fileInput" type="file" accept="image/*" multiple hidden>
+<button id="clearBoard">🧹 Limpiar tablero</button>
+</div>
+</header>
+
+
+
+
+      <h4>Stickers</h4>
+      <div id="stickerGallery" class="stickers">
+        <button class="sticker">🌸</button>
+        <button class="sticker">🚀</button>
+        <button class="sticker">🔥</button>
+        <button class="sticker">🎨</button>
+        <button class="sticker">😎</button>
+      </div>
+
+      <h4>Importar</h4>
+      <input id="fileInput" type="file" accept="image/*" multiple>
+      <p class="muted">También puedes arrastrar imágenes al lienzo.</p>
+    </aside>
+
+    <section class="stage">
+      <div id="canvasWrap">
+        <canvas id="canvas" width="1280" height="720"></canvas>
+      </div>
+      <div class="hint">Arrastra imágenes desde tu PC al lienzo para añadirlas.</div>
+    </section>
+
+    <aside class="sidebar right">
+      <h3>Capas</h3>
+      <ul id="layers" class="layers"></ul>
+      <div class="layer-actions">
+        <button id="moveUp">Subir</button>
+        <button id="moveDown">Bajar</button>
+        <button id="deleteLayer">Eliminar</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">Hecho con el corazon de tu ex  ❤️</footer>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
